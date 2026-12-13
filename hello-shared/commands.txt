@@ -1,0 +1,27 @@
+export PATH="$HOME/embedded_linux/lecture01/aarch64--glibc--stable-2024.05-1/bin:$PATH"
+export CROSS_COMPILE=aarch64-linux-
+
+
+# Verify the compiler
+"${CROSS_COMPILE}gcc" --version
+
+
+
+# Clean and build
+make clean
+make
+
+# Verify artifact architectures
+file hello libmessage.so
+
+# Inspect executable dependencies and runtime search path
+"${CROSS_COMPILE}readelf" -d hello
+
+# Inspect shared library dependencies
+"${CROSS_COMPILE}readelf" -d libmessage.so
+
+# Inspect executable symbols
+"${CROSS_COMPILE}readelf" -Ws hello
+
+# Inspect shared library symbols
+"${CROSS_COMPILE}readelf" -Ws libmessage.so
